@@ -5,11 +5,6 @@
 
 const sieve = require("./utils/sieve");
 
-/**
- *
- * @param {number} n
- * @returns {number}
- */
 function euler010(n) {
   return sieve(n).reduce((a, b) => a + b);
 }
