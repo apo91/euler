@@ -5,6 +5,7 @@
 // What is the smallest positive number that is evenly divisible by all of the numbers from 1 to 20?
 
 const sieve = require("./utils/sieve");
+const range = require("./utils/range");
 
 /**
  *
@@ -58,7 +59,7 @@ function smallestEvenlyDivisible(numbers) {
 }
 
 function euler005() {
-  const numbers = Array.from({ length: 20 }, (_, i) => i + 1);
+  const numbers = range(1, 20);
   return smallestEvenlyDivisible(numbers);
 }
 
