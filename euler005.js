@@ -33,7 +33,7 @@ function computeFactorizationCoeffs(n, primes) {
 /**
  *
  * @param {number[]} numbers
- * @returns {*}
+ * @returns {number}
  */
 function smallestEvenlyDivisible(numbers) {
   const max = numbers.reduce((a, b) => Math.max(a, b));
