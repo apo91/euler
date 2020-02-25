@@ -6,30 +6,7 @@
 
 const sieve = require("./utils/sieve");
 const range = require("./utils/range");
-
-/**
- *
- * @param {number} n
- * @returns {Map<number, number>}
- */
-function computeFactorizationCoeffs(n, primes) {
-  const result = new Map();
-  const relevantPrimes = primes.filter(p => p <= n);
-  for (const prime of relevantPrimes) {
-    let x = n;
-    let k = 0;
-    while (x > 0) {
-      if (x % prime === 0) {
-        k++;
-        x = ~~(x / prime);
-      } else {
-        break;
-      }
-    }
-    result.set(prime, k);
-  }
-  return result;
-}
+const factorization = require("./utils/factorization");
 
 /**
  *
@@ -40,7 +17,7 @@ function smallestEvenlyDivisible(numbers) {
   const max = numbers.reduce((a, b) => Math.max(a, b));
   const primes = sieve(max);
   const factorizationCoeffs = numbers.map(x =>
-    computeFactorizationCoeffs(x, primes)
+    factorization.computeFactorizationCoeffs(x, primes)
   );
   const resultCoeffs = new Map();
   for (const prime of primes) {
