@@ -11,20 +11,20 @@
 //     A leap year occurs on any year evenly divisible by 4, but not on a century unless it is divisible by 400.
 // How many Sundays fell on the first of the month during the twentieth century (1 Jan 1901 to 31 Dec 2000)?
 
-const DAYS_IN_MONTH = {
-  1: 31, // January
-  2: 28, // February
-  3: 31, // March
-  4: 30, // April
-  5: 31, // May
-  6: 30, // June
-  7: 31, // July
-  8: 31, // August
-  9: 30, // September
-  10: 31, // October
-  11: 30, // November
-  12: 31 // December
-};
+const DAYS_IN_MONTH = [
+  31, // January
+  28, // February
+  31, // March
+  30, // April
+  31, // May
+  30, // June
+  31, // July
+  31, // August
+  30, // September
+  31, // October
+  30, // November
+  31 // December
+];
 
 /** @param {number} year
  *  @returns {boolean}
@@ -38,7 +38,7 @@ function isLeapYear(year) {
  *  @returns {number}
  */
 function daysInMonth(month, year) {
-  return DAYS_IN_MONTH[month] + (month === 2 && isLeapYear(year) ? 1 : 0);
+  return DAYS_IN_MONTH[month - 1] + (month === 2 && isLeapYear(year) ? 1 : 0);
 }
 
 function euler019() {
